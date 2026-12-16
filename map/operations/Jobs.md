@@ -12,6 +12,7 @@ Accessor: `client.Jobs` · Source: `src/AmazonEntityResolution/Api/Jobs.cs` · 6
 - **Signature**: `GetIdMappingJob(GetIdMappingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkflowName`, `JobId`
 - **Returns**: `GetIdMappingJobOutput`
+- **Result**: `Task<ApiResult<GetIdMappingJobOutput, GetIdMappingJobError>> GetIdMappingJobAsResult(GetIdMappingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetIdMappingJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Jobs` · Source: `src/AmazonEntityResolution/Api/Jobs.cs` · 6
 - **Signature**: `GetMatchingJob(GetMatchingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkflowName`, `JobId`
 - **Returns**: `GetMatchingJobOutput`
+- **Result**: `Task<ApiResult<GetMatchingJobOutput, GetMatchingJobError>> GetMatchingJobAsResult(GetMatchingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMatchingJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Jobs` · Source: `src/AmazonEntityResolution/Api/Jobs.cs` · 6
   - required: `WorkflowName`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListIdMappingJobsOutput`
+- **Result**: `Task<ApiResult<ListIdMappingJobsOutput, ListIdMappingJobsError>> ListIdMappingJobsAsResult(ListIdMappingJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListIdMappingJobsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -74,6 +77,7 @@ Accessor: `client.Jobs` · Source: `src/AmazonEntityResolution/Api/Jobs.cs` · 6
   - required: `WorkflowName`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListMatchingJobsOutput`
+- **Result**: `Task<ApiResult<ListMatchingJobsOutput, ListMatchingJobsError>> ListMatchingJobsAsResult(ListMatchingJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListMatchingJobsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -94,6 +98,7 @@ Accessor: `client.Jobs` · Source: `src/AmazonEntityResolution/Api/Jobs.cs` · 6
 - **Signature**: `StartIdMappingJob(StartIdMappingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkflowName`
 - **Returns**: `StartIdMappingJobOutput`
+- **Result**: `Task<ApiResult<StartIdMappingJobOutput, StartIdMappingJobError>> StartIdMappingJobAsResult(StartIdMappingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartIdMappingJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [400] · `TryGetExceedsLimitException([NotNullWhen(true)] out ExceedsLimitException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -116,6 +121,7 @@ Accessor: `client.Jobs` · Source: `src/AmazonEntityResolution/Api/Jobs.cs` · 6
 - **Signature**: `StartMatchingJob(StartMatchingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkflowName`
 - **Returns**: `StartMatchingJobOutput`
+- **Result**: `Task<ApiResult<StartMatchingJobOutput, StartMatchingJobError>> StartMatchingJobAsResult(StartMatchingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartMatchingJobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [400] · `TryGetExceedsLimitException([NotNullWhen(true)] out ExceedsLimitException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

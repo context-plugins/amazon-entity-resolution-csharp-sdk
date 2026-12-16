@@ -12,6 +12,7 @@ Accessor: `client.Policies` · Source: `src/AmazonEntityResolution/Api/Policies.
 - **Signature**: `AddPolicyStatement(AddPolicyStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Arn`, `StatementId`
 - **Returns**: `AddPolicyStatementOutput`
+- **Result**: `Task<ApiResult<AddPolicyStatementOutput, AddPolicyStatementError>> AddPolicyStatementAsResult(AddPolicyStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddPolicyStatementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Policies` · Source: `src/AmazonEntityResolution/Api/Policies.
 - **Signature**: `DeletePolicyStatement(DeletePolicyStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Arn`, `StatementId`
 - **Returns**: `DeletePolicyStatementOutput`
+- **Result**: `Task<ApiResult<DeletePolicyStatementOutput, DeletePolicyStatementError>> DeletePolicyStatementAsResult(DeletePolicyStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeletePolicyStatementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Policies` · Source: `src/AmazonEntityResolution/Api/Policies.
 - **Signature**: `GetPolicy(GetPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Arn`
 - **Returns**: `GetPolicyOutput`
+- **Result**: `Task<ApiResult<GetPolicyOutput, GetPolicyError>> GetPolicyAsResult(GetPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +76,7 @@ Accessor: `client.Policies` · Source: `src/AmazonEntityResolution/Api/Policies.
 - **Signature**: `PutPolicy(PutPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Arn`
 - **Returns**: `PutPolicyOutput`
+- **Result**: `Task<ApiResult<PutPolicyOutput, PutPolicyError>> PutPolicyAsResult(PutPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutPolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

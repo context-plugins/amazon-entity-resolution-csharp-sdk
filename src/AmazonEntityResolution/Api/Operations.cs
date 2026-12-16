@@ -58,6 +58,36 @@ public sealed class Operations
             cancellationToken);
 
     /// <summary>
+    /// Batch Delete Unique Id
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BatchDeleteUniqueIdOutput"/> of <see cref="BatchDeleteUniqueIdError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes multiple unique IDs in a matching workflow.
+    /// </remarks>
+    public Task<ApiResult<BatchDeleteUniqueIdOutput, BatchDeleteUniqueIdError>> BatchDeleteUniqueIdAsResult(BatchDeleteUniqueIdRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/matchingworkflows/{workflowName}/uniqueids"),
+            [new TemplateParam("workflowName", request.WorkflowName)],
+            [],
+            [
+                new HeaderParam("uniqueIds", request.UniqueIds),
+                new HeaderParam("inputSource", request.InputSource),
+                new HeaderParam("Idempotency-Key", Guid.NewGuid()),
+            ],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<BatchDeleteUniqueIdOutput>(),
+            BatchDeleteUniqueIdError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Generate Match Id
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -72,6 +102,32 @@ public sealed class Operations
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/matchingworkflows/{workflowName}/generateMatches"),
+            [new TemplateParam("workflowName", request.WorkflowName)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<GenerateMatchIdOutput>(),
+            GenerateMatchIdError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Generate Match Id
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GenerateMatchIdOutput"/> of <see cref="GenerateMatchIdError"/> instance.</returns>
+    /// <remarks>
+    /// Generates or retrieves Match IDs for records using a rule-based matching workflow. When you call this operation, it processes your records against the workflow's matching rules to identify potential matches. For existing records, it retrieves their Match IDs and associated rules. For records without matches, it generates new Match IDs. The operation saves results to Amazon S3. The processing type (processingType) you choose affects both the accuracy and response time of the operation. Additional charges apply for each API call, whether made through the Entity Resolution console or directly via the API. The rule-based matching workflow must exist and be active before calling this operation.
+    /// </remarks>
+    public Task<ApiResult<GenerateMatchIdOutput, GenerateMatchIdError>> GenerateMatchIdAsResult(GenerateMatchIdRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/matchingworkflows/{workflowName}/generateMatches"),
             [new TemplateParam("workflowName", request.WorkflowName)],
             [],
@@ -115,6 +171,35 @@ public sealed class Operations
             cancellationToken);
 
     /// <summary>
+    /// Get Provider Service
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetProviderServiceOutput"/> of <see cref="GetProviderServiceError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the ProviderService of a given name.
+    /// </remarks>
+    public Task<ApiResult<GetProviderServiceOutput, GetProviderServiceError>> GetProviderServiceAsResult(GetProviderServiceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/providerservices/{providerName}/{providerServiceName}"),
+            [
+                new TemplateParam("providerName", request.ProviderName),
+                new TemplateParam("providerServiceName", request.ProviderServiceName),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetProviderServiceOutput>(),
+            GetProviderServiceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Provider Services
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -129,6 +214,36 @@ public sealed class Operations
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/providerservices"),
+            [],
+            [
+                new Param("nextToken", request.NextToken),
+                new Param("maxResults", request.MaxResults),
+                new Param("providerName", request.ProviderName),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListProviderServicesOutput>(),
+            ListProviderServicesError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Provider Services
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListProviderServicesOutput"/> of <see cref="ListProviderServicesError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a list of all the ProviderServices that are available in this Amazon Web Services Region.
+    /// </remarks>
+    public Task<ApiResult<ListProviderServicesOutput, ListProviderServicesError>> ListProviderServicesAsResult(ListProviderServicesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/providerservices"),
             [],
             [

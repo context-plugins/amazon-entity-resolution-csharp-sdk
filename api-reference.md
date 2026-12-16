@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<CreateIdMappingWorkflowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Idmappingworkflows.CreateIdMappingWorkflowAsResult(new CreateIdMappingWorkflowRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateIdMappingWorkflowOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConflictException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConflictException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<CreateIdMappingWorkflowError> ex)
 **OnSuccess**: <code>[CreateIdMappingWorkflowOutput](src/AmazonEntityResolution/Models/CreateIdMappingWorkflowOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[CreateIdMappingWorkflowError](src/AmazonEntityResolution/Errors/CreateIdMappingWorkflowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateIdMappingWorkflowOutput, CreateIdMappingWorkflowError&gt;&gt; CreateIdMappingWorkflowAsResult(CreateIdMappingWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -118,6 +144,33 @@ catch (ApiException<DeleteIdMappingWorkflowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Idmappingworkflows.DeleteIdMappingWorkflowAsResult(new DeleteIdMappingWorkflowRequest
+{
+    WorkflowName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteIdMappingWorkflowOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConflictException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConflictException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -136,6 +189,8 @@ catch (ApiException<DeleteIdMappingWorkflowError> ex)
 **OnSuccess**: <code>[DeleteIdMappingWorkflowOutput](src/AmazonEntityResolution/Models/DeleteIdMappingWorkflowOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[DeleteIdMappingWorkflowError](src/AmazonEntityResolution/Errors/DeleteIdMappingWorkflowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteIdMappingWorkflowOutput, DeleteIdMappingWorkflowError&gt;&gt; DeleteIdMappingWorkflowAsResult(DeleteIdMappingWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -187,6 +242,33 @@ catch (ApiException<GetIdMappingWorkflowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Idmappingworkflows.GetIdMappingWorkflowAsResult(new GetIdMappingWorkflowRequest
+{
+    WorkflowName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetIdMappingWorkflowOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -205,6 +287,8 @@ catch (ApiException<GetIdMappingWorkflowError> ex)
 **OnSuccess**: <code>[GetIdMappingWorkflowOutput](src/AmazonEntityResolution/Models/GetIdMappingWorkflowOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[GetIdMappingWorkflowError](src/AmazonEntityResolution/Errors/GetIdMappingWorkflowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetIdMappingWorkflowOutput, GetIdMappingWorkflowError&gt;&gt; GetIdMappingWorkflowAsResult(GetIdMappingWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -253,6 +337,30 @@ catch (ApiException<ListIdMappingWorkflowsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Idmappingworkflows.ListIdMappingWorkflowsAsResult(new ListIdMappingWorkflowsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListIdMappingWorkflowsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -271,6 +379,8 @@ catch (ApiException<ListIdMappingWorkflowsError> ex)
 **OnSuccess**: <code>[ListIdMappingWorkflowsOutput](src/AmazonEntityResolution/Models/ListIdMappingWorkflowsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[ListIdMappingWorkflowsError](src/AmazonEntityResolution/Errors/ListIdMappingWorkflowsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListIdMappingWorkflowsOutput, ListIdMappingWorkflowsError&gt;&gt; ListIdMappingWorkflowsAsResult(ListIdMappingWorkflowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -322,6 +432,33 @@ catch (ApiException<UpdateIdMappingWorkflowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Idmappingworkflows.UpdateIdMappingWorkflowAsResult(new UpdateIdMappingWorkflowRequest
+{
+    WorkflowName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateIdMappingWorkflowOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -340,6 +477,8 @@ catch (ApiException<UpdateIdMappingWorkflowError> ex)
 **OnSuccess**: <code>[UpdateIdMappingWorkflowOutput](src/AmazonEntityResolution/Models/UpdateIdMappingWorkflowOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[UpdateIdMappingWorkflowError](src/AmazonEntityResolution/Errors/UpdateIdMappingWorkflowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateIdMappingWorkflowOutput, UpdateIdMappingWorkflowError&gt;&gt; UpdateIdMappingWorkflowAsResult(UpdateIdMappingWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -392,6 +531,30 @@ catch (ApiException<CreateIdNamespaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Idnamespaces.CreateIdNamespaceAsResult(new CreateIdNamespaceRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateIdNamespaceOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConflictException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConflictException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -410,6 +573,8 @@ catch (ApiException<CreateIdNamespaceError> ex)
 **OnSuccess**: <code>[CreateIdNamespaceOutput](src/AmazonEntityResolution/Models/CreateIdNamespaceOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[CreateIdNamespaceError](src/AmazonEntityResolution/Errors/CreateIdNamespaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateIdNamespaceOutput, CreateIdNamespaceError&gt;&gt; CreateIdNamespaceAsResult(CreateIdNamespaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -461,6 +626,33 @@ catch (ApiException<DeleteIdNamespaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Idnamespaces.DeleteIdNamespaceAsResult(new DeleteIdNamespaceRequest
+{
+    IdNamespaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteIdNamespaceOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -479,6 +671,8 @@ catch (ApiException<DeleteIdNamespaceError> ex)
 **OnSuccess**: <code>[DeleteIdNamespaceOutput](src/AmazonEntityResolution/Models/DeleteIdNamespaceOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[DeleteIdNamespaceError](src/AmazonEntityResolution/Errors/DeleteIdNamespaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteIdNamespaceOutput, DeleteIdNamespaceError&gt;&gt; DeleteIdNamespaceAsResult(DeleteIdNamespaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -530,6 +724,33 @@ catch (ApiException<GetIdNamespaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Idnamespaces.GetIdNamespaceAsResult(new GetIdNamespaceRequest
+{
+    IdNamespaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetIdNamespaceOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -548,6 +769,8 @@ catch (ApiException<GetIdNamespaceError> ex)
 **OnSuccess**: <code>[GetIdNamespaceOutput](src/AmazonEntityResolution/Models/GetIdNamespaceOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[GetIdNamespaceError](src/AmazonEntityResolution/Errors/GetIdNamespaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetIdNamespaceOutput, GetIdNamespaceError&gt;&gt; GetIdNamespaceAsResult(GetIdNamespaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -596,6 +819,30 @@ catch (ApiException<ListIdNamespacesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Idnamespaces.ListIdNamespacesAsResult(new ListIdNamespacesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListIdNamespacesOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -614,6 +861,8 @@ catch (ApiException<ListIdNamespacesError> ex)
 **OnSuccess**: <code>[ListIdNamespacesOutput](src/AmazonEntityResolution/Models/ListIdNamespacesOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[ListIdNamespacesError](src/AmazonEntityResolution/Errors/ListIdNamespacesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListIdNamespacesOutput, ListIdNamespacesError&gt;&gt; ListIdNamespacesAsResult(ListIdNamespacesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -665,6 +914,33 @@ catch (ApiException<UpdateIdNamespaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Idnamespaces.UpdateIdNamespaceAsResult(new UpdateIdNamespaceRequest
+{
+    IdNamespaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateIdNamespaceOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -683,6 +959,8 @@ catch (ApiException<UpdateIdNamespaceError> ex)
 **OnSuccess**: <code>[UpdateIdNamespaceOutput](src/AmazonEntityResolution/Models/UpdateIdNamespaceOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[UpdateIdNamespaceError](src/AmazonEntityResolution/Errors/UpdateIdNamespaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateIdNamespaceOutput, UpdateIdNamespaceError&gt;&gt; UpdateIdNamespaceAsResult(UpdateIdNamespaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -739,6 +1017,34 @@ catch (ApiException<GetIdMappingJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.GetIdMappingJobAsResult(new GetIdMappingJobRequest
+{
+    WorkflowName = "some example string",
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetIdMappingJobOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -757,6 +1063,8 @@ catch (ApiException<GetIdMappingJobError> ex)
 **OnSuccess**: <code>[GetIdMappingJobOutput](src/AmazonEntityResolution/Models/GetIdMappingJobOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[GetIdMappingJobError](src/AmazonEntityResolution/Errors/GetIdMappingJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetIdMappingJobOutput, GetIdMappingJobError&gt;&gt; GetIdMappingJobAsResult(GetIdMappingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -809,6 +1117,34 @@ catch (ApiException<GetMatchingJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.GetMatchingJobAsResult(new GetMatchingJobRequest
+{
+    WorkflowName = "some example string",
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMatchingJobOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -827,6 +1163,8 @@ catch (ApiException<GetMatchingJobError> ex)
 **OnSuccess**: <code>[GetMatchingJobOutput](src/AmazonEntityResolution/Models/GetMatchingJobOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[GetMatchingJobError](src/AmazonEntityResolution/Errors/GetMatchingJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMatchingJobOutput, GetMatchingJobError&gt;&gt; GetMatchingJobAsResult(GetMatchingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -878,6 +1216,33 @@ catch (ApiException<ListIdMappingJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.ListIdMappingJobsAsResult(new ListIdMappingJobsRequest
+{
+    WorkflowName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListIdMappingJobsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -896,6 +1261,8 @@ catch (ApiException<ListIdMappingJobsError> ex)
 **OnSuccess**: <code>[ListIdMappingJobsOutput](src/AmazonEntityResolution/Models/ListIdMappingJobsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[ListIdMappingJobsError](src/AmazonEntityResolution/Errors/ListIdMappingJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListIdMappingJobsOutput, ListIdMappingJobsError&gt;&gt; ListIdMappingJobsAsResult(ListIdMappingJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -947,6 +1314,33 @@ catch (ApiException<ListMatchingJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.ListMatchingJobsAsResult(new ListMatchingJobsRequest
+{
+    WorkflowName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListMatchingJobsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -965,6 +1359,8 @@ catch (ApiException<ListMatchingJobsError> ex)
 **OnSuccess**: <code>[ListMatchingJobsOutput](src/AmazonEntityResolution/Models/ListMatchingJobsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[ListMatchingJobsError](src/AmazonEntityResolution/Errors/ListMatchingJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListMatchingJobsOutput, ListMatchingJobsError&gt;&gt; ListMatchingJobsAsResult(ListMatchingJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1016,6 +1412,33 @@ catch (ApiException<StartIdMappingJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.StartIdMappingJobAsResult(new StartIdMappingJobRequest
+{
+    WorkflowName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartIdMappingJobOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConflictException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConflictException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1034,6 +1457,8 @@ catch (ApiException<StartIdMappingJobError> ex)
 **OnSuccess**: <code>[StartIdMappingJobOutput](src/AmazonEntityResolution/Models/StartIdMappingJobOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[StartIdMappingJobError](src/AmazonEntityResolution/Errors/StartIdMappingJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartIdMappingJobOutput, StartIdMappingJobError&gt;&gt; StartIdMappingJobAsResult(StartIdMappingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1085,6 +1510,33 @@ catch (ApiException<StartMatchingJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.StartMatchingJobAsResult(new StartMatchingJobRequest
+{
+    WorkflowName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartMatchingJobOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConflictException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConflictException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1103,6 +1555,8 @@ catch (ApiException<StartMatchingJobError> ex)
 **OnSuccess**: <code>[StartMatchingJobOutput](src/AmazonEntityResolution/Models/StartMatchingJobOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[StartMatchingJobError](src/AmazonEntityResolution/Errors/StartMatchingJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartMatchingJobOutput, StartMatchingJobError&gt;&gt; StartMatchingJobAsResult(StartMatchingJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1155,6 +1609,30 @@ catch (ApiException<CreateMatchingWorkflowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Matchingworkflows.CreateMatchingWorkflowAsResult(new CreateMatchingWorkflowRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateMatchingWorkflowOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConflictException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConflictException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1173,6 +1651,8 @@ catch (ApiException<CreateMatchingWorkflowError> ex)
 **OnSuccess**: <code>[CreateMatchingWorkflowOutput](src/AmazonEntityResolution/Models/CreateMatchingWorkflowOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[CreateMatchingWorkflowError](src/AmazonEntityResolution/Errors/CreateMatchingWorkflowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateMatchingWorkflowOutput, CreateMatchingWorkflowError&gt;&gt; CreateMatchingWorkflowAsResult(CreateMatchingWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1224,6 +1704,33 @@ catch (ApiException<DeleteMatchingWorkflowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Matchingworkflows.DeleteMatchingWorkflowAsResult(new DeleteMatchingWorkflowRequest
+{
+    WorkflowName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteMatchingWorkflowOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConflictException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConflictException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1242,6 +1749,8 @@ catch (ApiException<DeleteMatchingWorkflowError> ex)
 **OnSuccess**: <code>[DeleteMatchingWorkflowOutput](src/AmazonEntityResolution/Models/DeleteMatchingWorkflowOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[DeleteMatchingWorkflowError](src/AmazonEntityResolution/Errors/DeleteMatchingWorkflowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteMatchingWorkflowOutput, DeleteMatchingWorkflowError&gt;&gt; DeleteMatchingWorkflowAsResult(DeleteMatchingWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1293,6 +1802,33 @@ catch (ApiException<GetMatchIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Matchingworkflows.GetMatchIdAsResult(new GetMatchIdRequest
+{
+    WorkflowName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMatchIdOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1311,6 +1847,8 @@ catch (ApiException<GetMatchIdError> ex)
 **OnSuccess**: <code>[GetMatchIdOutput](src/AmazonEntityResolution/Models/GetMatchIdOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[GetMatchIdError](src/AmazonEntityResolution/Errors/GetMatchIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMatchIdOutput, GetMatchIdError&gt;&gt; GetMatchIdAsResult(GetMatchIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1363,6 +1901,34 @@ catch (ApiException<GetMatchingJob2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Matchingworkflows.GetMatchingJob2AsResult(new GetMatchingJob2Request
+{
+    WorkflowName = "some example string",
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMatchingJobOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1381,6 +1947,8 @@ catch (ApiException<GetMatchingJob2Error> ex)
 **OnSuccess**: <code>[GetMatchingJobOutput](src/AmazonEntityResolution/Models/GetMatchingJobOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[GetMatchingJob2Error](src/AmazonEntityResolution/Errors/GetMatchingJob2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMatchingJobOutput, GetMatchingJob2Error&gt;&gt; GetMatchingJob2AsResult(GetMatchingJob2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1432,6 +2000,33 @@ catch (ApiException<GetMatchingWorkflowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Matchingworkflows.GetMatchingWorkflowAsResult(new GetMatchingWorkflowRequest
+{
+    WorkflowName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetMatchingWorkflowOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1450,6 +2045,8 @@ catch (ApiException<GetMatchingWorkflowError> ex)
 **OnSuccess**: <code>[GetMatchingWorkflowOutput](src/AmazonEntityResolution/Models/GetMatchingWorkflowOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[GetMatchingWorkflowError](src/AmazonEntityResolution/Errors/GetMatchingWorkflowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetMatchingWorkflowOutput, GetMatchingWorkflowError&gt;&gt; GetMatchingWorkflowAsResult(GetMatchingWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1501,6 +2098,33 @@ catch (ApiException<ListMatchingJobs2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Matchingworkflows.ListMatchingJobs2AsResult(new ListMatchingJobs2Request
+{
+    WorkflowName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListMatchingJobsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1519,6 +2143,8 @@ catch (ApiException<ListMatchingJobs2Error> ex)
 **OnSuccess**: <code>[ListMatchingJobsOutput](src/AmazonEntityResolution/Models/ListMatchingJobsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[ListMatchingJobs2Error](src/AmazonEntityResolution/Errors/ListMatchingJobs2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListMatchingJobsOutput, ListMatchingJobs2Error&gt;&gt; ListMatchingJobs2AsResult(ListMatchingJobs2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1567,6 +2193,30 @@ catch (ApiException<ListMatchingWorkflowsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Matchingworkflows.ListMatchingWorkflowsAsResult(new ListMatchingWorkflowsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListMatchingWorkflowsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1585,6 +2235,8 @@ catch (ApiException<ListMatchingWorkflowsError> ex)
 **OnSuccess**: <code>[ListMatchingWorkflowsOutput](src/AmazonEntityResolution/Models/ListMatchingWorkflowsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[ListMatchingWorkflowsError](src/AmazonEntityResolution/Errors/ListMatchingWorkflowsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListMatchingWorkflowsOutput, ListMatchingWorkflowsError&gt;&gt; ListMatchingWorkflowsAsResult(ListMatchingWorkflowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1636,6 +2288,33 @@ catch (ApiException<StartMatchingJob2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Matchingworkflows.StartMatchingJob2AsResult(new StartMatchingJob2Request
+{
+    WorkflowName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartMatchingJobOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConflictException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConflictException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1654,6 +2333,8 @@ catch (ApiException<StartMatchingJob2Error> ex)
 **OnSuccess**: <code>[StartMatchingJobOutput](src/AmazonEntityResolution/Models/StartMatchingJobOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[StartMatchingJob2Error](src/AmazonEntityResolution/Errors/StartMatchingJob2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartMatchingJobOutput, StartMatchingJob2Error&gt;&gt; StartMatchingJob2AsResult(StartMatchingJob2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1705,6 +2386,33 @@ catch (ApiException<UpdateMatchingWorkflowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Matchingworkflows.UpdateMatchingWorkflowAsResult(new UpdateMatchingWorkflowRequest
+{
+    WorkflowName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateMatchingWorkflowOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1723,6 +2431,8 @@ catch (ApiException<UpdateMatchingWorkflowError> ex)
 **OnSuccess**: <code>[UpdateMatchingWorkflowOutput](src/AmazonEntityResolution/Models/UpdateMatchingWorkflowOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[UpdateMatchingWorkflowError](src/AmazonEntityResolution/Errors/UpdateMatchingWorkflowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateMatchingWorkflowOutput, UpdateMatchingWorkflowError&gt;&gt; UpdateMatchingWorkflowAsResult(UpdateMatchingWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1779,6 +2489,34 @@ catch (ApiException<BatchDeleteUniqueIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchDeleteUniqueIdAsResult(new BatchDeleteUniqueIdRequest
+{
+    WorkflowName = "some example string",
+    UniqueIds = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDeleteUniqueIdOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1797,6 +2535,8 @@ catch (ApiException<BatchDeleteUniqueIdError> ex)
 **OnSuccess**: <code>[BatchDeleteUniqueIdOutput](src/AmazonEntityResolution/Models/BatchDeleteUniqueIdOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[BatchDeleteUniqueIdError](src/AmazonEntityResolution/Errors/BatchDeleteUniqueIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDeleteUniqueIdOutput, BatchDeleteUniqueIdError&gt;&gt; BatchDeleteUniqueIdAsResult(BatchDeleteUniqueIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1848,6 +2588,33 @@ catch (ApiException<GenerateMatchIdError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GenerateMatchIdAsResult(new GenerateMatchIdRequest
+{
+    WorkflowName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenerateMatchIdOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1866,6 +2633,8 @@ catch (ApiException<GenerateMatchIdError> ex)
 **OnSuccess**: <code>[GenerateMatchIdOutput](src/AmazonEntityResolution/Models/GenerateMatchIdOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[GenerateMatchIdError](src/AmazonEntityResolution/Errors/GenerateMatchIdError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenerateMatchIdOutput, GenerateMatchIdError&gt;&gt; GenerateMatchIdAsResult(GenerateMatchIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1918,6 +2687,34 @@ catch (ApiException<GetProviderServiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetProviderServiceAsResult(new GetProviderServiceRequest
+{
+    ProviderName = "some example string",
+    ProviderServiceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetProviderServiceOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1936,6 +2733,8 @@ catch (ApiException<GetProviderServiceError> ex)
 **OnSuccess**: <code>[GetProviderServiceOutput](src/AmazonEntityResolution/Models/GetProviderServiceOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[GetProviderServiceError](src/AmazonEntityResolution/Errors/GetProviderServiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetProviderServiceOutput, GetProviderServiceError&gt;&gt; GetProviderServiceAsResult(GetProviderServiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1984,6 +2783,30 @@ catch (ApiException<ListProviderServicesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListProviderServicesAsResult(new ListProviderServicesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListProviderServicesOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2002,6 +2825,8 @@ catch (ApiException<ListProviderServicesError> ex)
 **OnSuccess**: <code>[ListProviderServicesOutput](src/AmazonEntityResolution/Models/ListProviderServicesOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[ListProviderServicesError](src/AmazonEntityResolution/Errors/ListProviderServicesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListProviderServicesOutput, ListProviderServicesError&gt;&gt; ListProviderServicesAsResult(ListProviderServicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2058,6 +2883,34 @@ catch (ApiException<AddPolicyStatementError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.AddPolicyStatementAsResult(new AddPolicyStatementRequest
+{
+    Arn = "some example string",
+    StatementId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddPolicyStatementOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConflictException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConflictException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2076,6 +2929,8 @@ catch (ApiException<AddPolicyStatementError> ex)
 **OnSuccess**: <code>[AddPolicyStatementOutput](src/AmazonEntityResolution/Models/AddPolicyStatementOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[AddPolicyStatementError](src/AmazonEntityResolution/Errors/AddPolicyStatementError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddPolicyStatementOutput, AddPolicyStatementError&gt;&gt; AddPolicyStatementAsResult(AddPolicyStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2128,6 +2983,34 @@ catch (ApiException<DeletePolicyStatementError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.DeletePolicyStatementAsResult(new DeletePolicyStatementRequest
+{
+    Arn = "some example string",
+    StatementId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeletePolicyStatementOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConflictException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConflictException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2146,6 +3029,8 @@ catch (ApiException<DeletePolicyStatementError> ex)
 **OnSuccess**: <code>[DeletePolicyStatementOutput](src/AmazonEntityResolution/Models/DeletePolicyStatementOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[DeletePolicyStatementError](src/AmazonEntityResolution/Errors/DeletePolicyStatementError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeletePolicyStatementOutput, DeletePolicyStatementError&gt;&gt; DeletePolicyStatementAsResult(DeletePolicyStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2194,6 +3079,30 @@ catch (ApiException<GetPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.GetPolicyAsResult(new GetPolicyRequest { Arn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetPolicyOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2212,6 +3121,8 @@ catch (ApiException<GetPolicyError> ex)
 **OnSuccess**: <code>[GetPolicyOutput](src/AmazonEntityResolution/Models/GetPolicyOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[GetPolicyError](src/AmazonEntityResolution/Errors/GetPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetPolicyOutput, GetPolicyError&gt;&gt; GetPolicyAsResult(GetPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2260,6 +3171,30 @@ catch (ApiException<PutPolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Policies.PutPolicyAsResult(new PutPolicyRequest { Arn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PutPolicyOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConflictException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConflictException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2278,6 +3213,8 @@ catch (ApiException<PutPolicyError> ex)
 **OnSuccess**: <code>[PutPolicyOutput](src/AmazonEntityResolution/Models/PutPolicyOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[PutPolicyError](src/AmazonEntityResolution/Errors/PutPolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PutPolicyOutput, PutPolicyError&gt;&gt; PutPolicyAsResult(PutPolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2330,6 +3267,30 @@ catch (ApiException<CreateSchemaMappingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Schemas.CreateSchemaMappingAsResult(new CreateSchemaMappingRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateSchemaMappingOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConflictException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConflictException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2348,6 +3309,8 @@ catch (ApiException<CreateSchemaMappingError> ex)
 **OnSuccess**: <code>[CreateSchemaMappingOutput](src/AmazonEntityResolution/Models/CreateSchemaMappingOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[CreateSchemaMappingError](src/AmazonEntityResolution/Errors/CreateSchemaMappingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateSchemaMappingOutput, CreateSchemaMappingError&gt;&gt; CreateSchemaMappingAsResult(CreateSchemaMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2399,6 +3362,33 @@ catch (ApiException<DeleteSchemaMappingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Schemas.DeleteSchemaMappingAsResult(new DeleteSchemaMappingRequest
+{
+    SchemaName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteSchemaMappingOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConflictException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConflictException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2417,6 +3407,8 @@ catch (ApiException<DeleteSchemaMappingError> ex)
 **OnSuccess**: <code>[DeleteSchemaMappingOutput](src/AmazonEntityResolution/Models/DeleteSchemaMappingOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[DeleteSchemaMappingError](src/AmazonEntityResolution/Errors/DeleteSchemaMappingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteSchemaMappingOutput, DeleteSchemaMappingError&gt;&gt; DeleteSchemaMappingAsResult(DeleteSchemaMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2468,6 +3460,33 @@ catch (ApiException<GetSchemaMappingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Schemas.GetSchemaMappingAsResult(new GetSchemaMappingRequest
+{
+    SchemaName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSchemaMappingOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2486,6 +3505,8 @@ catch (ApiException<GetSchemaMappingError> ex)
 **OnSuccess**: <code>[GetSchemaMappingOutput](src/AmazonEntityResolution/Models/GetSchemaMappingOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[GetSchemaMappingError](src/AmazonEntityResolution/Errors/GetSchemaMappingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSchemaMappingOutput, GetSchemaMappingError&gt;&gt; GetSchemaMappingAsResult(GetSchemaMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2534,6 +3555,30 @@ catch (ApiException<ListSchemaMappingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Schemas.ListSchemaMappingsAsResult(new ListSchemaMappingsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSchemaMappingsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2552,6 +3597,8 @@ catch (ApiException<ListSchemaMappingsError> ex)
 **OnSuccess**: <code>[ListSchemaMappingsOutput](src/AmazonEntityResolution/Models/ListSchemaMappingsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[ListSchemaMappingsError](src/AmazonEntityResolution/Errors/ListSchemaMappingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSchemaMappingsOutput, ListSchemaMappingsError&gt;&gt; ListSchemaMappingsAsResult(ListSchemaMappingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2603,6 +3650,33 @@ catch (ApiException<UpdateSchemaMappingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Schemas.UpdateSchemaMappingAsResult(new UpdateSchemaMappingRequest
+{
+    SchemaName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateSchemaMappingOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetConflictException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ConflictException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2621,6 +3695,8 @@ catch (ApiException<UpdateSchemaMappingError> ex)
 **OnSuccess**: <code>[UpdateSchemaMappingOutput](src/AmazonEntityResolution/Models/UpdateSchemaMappingOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[UpdateSchemaMappingError](src/AmazonEntityResolution/Errors/UpdateSchemaMappingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateSchemaMappingOutput, UpdateSchemaMappingError&gt;&gt; UpdateSchemaMappingAsResult(UpdateSchemaMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2676,6 +3752,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2694,6 +3797,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceOutput](src/AmazonEntityResolution/Models/ListTagsForResourceOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonEntityResolution/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceOutput, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2742,6 +3847,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2760,6 +3889,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonEntityResolution/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2812,6 +3943,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2830,6 +3989,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEntityResolution/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonEntityResolution/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

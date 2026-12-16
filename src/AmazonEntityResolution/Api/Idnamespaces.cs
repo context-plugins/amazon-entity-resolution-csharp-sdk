@@ -54,6 +54,32 @@ public sealed class Idnamespaces
             cancellationToken);
 
     /// <summary>
+    /// Create Id Namespace
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateIdNamespaceOutput"/> of <see cref="CreateIdNamespaceError"/> instance.</returns>
+    /// <remarks>
+    /// Creates an ID namespace object which will help customers provide metadata explaining their dataset and how to use it. Each ID namespace must have a unique name. To modify an existing ID namespace, use the UpdateIdNamespace API.
+    /// </remarks>
+    public Task<ApiResult<CreateIdNamespaceOutput, CreateIdNamespaceError>> CreateIdNamespaceAsResult(CreateIdNamespaceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/idnamespaces"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateIdNamespaceOutput>(),
+            CreateIdNamespaceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Id Namespace
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class Idnamespaces
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/idnamespaces/{idNamespaceName}"),
+            [new TemplateParam("idNamespaceName", request.IdNamespaceName)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeleteIdNamespaceOutput>(),
+            DeleteIdNamespaceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Id Namespace
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteIdNamespaceOutput"/> of <see cref="DeleteIdNamespaceError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes the IdNamespace with a given name. This operation returns a ResourceNotFoundException if an ID namespace with the given name does not exist.
+    /// </remarks>
+    public Task<ApiResult<DeleteIdNamespaceOutput, DeleteIdNamespaceError>> DeleteIdNamespaceAsResult(DeleteIdNamespaceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/idnamespaces/{idNamespaceName}"),
             [new TemplateParam("idNamespaceName", request.IdNamespaceName)],
             [],
@@ -108,6 +160,32 @@ public sealed class Idnamespaces
             cancellationToken);
 
     /// <summary>
+    /// Get Id Namespace
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetIdNamespaceOutput"/> of <see cref="GetIdNamespaceError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the IdNamespace with a given name, if it exists.
+    /// </remarks>
+    public Task<ApiResult<GetIdNamespaceOutput, GetIdNamespaceError>> GetIdNamespaceAsResult(GetIdNamespaceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/idnamespaces/{idNamespaceName}"),
+            [new TemplateParam("idNamespaceName", request.IdNamespaceName)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetIdNamespaceOutput>(),
+            GetIdNamespaceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Id Namespaces
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -135,6 +213,32 @@ public sealed class Idnamespaces
             cancellationToken);
 
     /// <summary>
+    /// List Id Namespaces
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListIdNamespacesOutput"/> of <see cref="ListIdNamespacesError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a list of all ID namespaces.
+    /// </remarks>
+    public Task<ApiResult<ListIdNamespacesOutput, ListIdNamespacesError>> ListIdNamespacesAsResult(ListIdNamespacesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/idnamespaces"),
+            [],
+            [new Param("nextToken", request.NextToken), new Param("maxResults", request.MaxResults)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListIdNamespacesOutput>(),
+            ListIdNamespacesError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Id Namespace
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -149,6 +253,32 @@ public sealed class Idnamespaces
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/idnamespaces/{idNamespaceName}"),
+            [new TemplateParam("idNamespaceName", request.IdNamespaceName)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<UpdateIdNamespaceOutput>(),
+            UpdateIdNamespaceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Id Namespace
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UpdateIdNamespaceOutput"/> of <see cref="UpdateIdNamespaceError"/> instance.</returns>
+    /// <remarks>
+    /// Updates an existing ID namespace.
+    /// </remarks>
+    public Task<ApiResult<UpdateIdNamespaceOutput, UpdateIdNamespaceError>> UpdateIdNamespaceAsResult(UpdateIdNamespaceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/idnamespaces/{idNamespaceName}"),
             [new TemplateParam("idNamespaceName", request.IdNamespaceName)],
             [],

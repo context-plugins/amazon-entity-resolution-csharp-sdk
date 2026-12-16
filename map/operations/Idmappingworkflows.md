@@ -11,6 +11,7 @@ Accessor: `client.Idmappingworkflows` · Source: `src/AmazonEntityResolution/Api
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateIdMappingWorkflow(CreateIdMappingWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateIdMappingWorkflowOutput`
+- **Result**: `Task<ApiResult<CreateIdMappingWorkflowOutput, CreateIdMappingWorkflowError>> CreateIdMappingWorkflowAsResult(CreateIdMappingWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateIdMappingWorkflowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [400] · `TryGetExceedsLimitException([NotNullWhen(true)] out ExceedsLimitException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Idmappingworkflows` · Source: `src/AmazonEntityResolution/Api
 - **Signature**: `DeleteIdMappingWorkflow(DeleteIdMappingWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkflowName`
 - **Returns**: `DeleteIdMappingWorkflowOutput`
+- **Result**: `Task<ApiResult<DeleteIdMappingWorkflowOutput, DeleteIdMappingWorkflowError>> DeleteIdMappingWorkflowAsResult(DeleteIdMappingWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteIdMappingWorkflowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.Idmappingworkflows` · Source: `src/AmazonEntityResolution/Api
 - **Signature**: `GetIdMappingWorkflow(GetIdMappingWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkflowName`
 - **Returns**: `GetIdMappingWorkflowOutput`
+- **Result**: `Task<ApiResult<GetIdMappingWorkflowOutput, GetIdMappingWorkflowError>> GetIdMappingWorkflowAsResult(GetIdMappingWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetIdMappingWorkflowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +75,7 @@ Accessor: `client.Idmappingworkflows` · Source: `src/AmazonEntityResolution/Api
 - **Signature**: `ListIdMappingWorkflows(ListIdMappingWorkflowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListIdMappingWorkflowsOutput`
+- **Result**: `Task<ApiResult<ListIdMappingWorkflowsOutput, ListIdMappingWorkflowsError>> ListIdMappingWorkflowsAsResult(ListIdMappingWorkflowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListIdMappingWorkflowsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -91,6 +95,7 @@ Accessor: `client.Idmappingworkflows` · Source: `src/AmazonEntityResolution/Api
 - **Signature**: `UpdateIdMappingWorkflow(UpdateIdMappingWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkflowName`
 - **Returns**: `UpdateIdMappingWorkflowOutput`
+- **Result**: `Task<ApiResult<UpdateIdMappingWorkflowOutput, UpdateIdMappingWorkflowError>> UpdateIdMappingWorkflowAsResult(UpdateIdMappingWorkflowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateIdMappingWorkflowError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

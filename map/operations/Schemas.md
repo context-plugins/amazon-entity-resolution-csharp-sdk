@@ -11,6 +11,7 @@ Accessor: `client.Schemas` · Source: `src/AmazonEntityResolution/Api/Schemas.cs
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateSchemaMapping(CreateSchemaMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateSchemaMappingOutput`
+- **Result**: `Task<ApiResult<CreateSchemaMappingOutput, CreateSchemaMappingError>> CreateSchemaMappingAsResult(CreateSchemaMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSchemaMappingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [400] · `TryGetExceedsLimitException([NotNullWhen(true)] out ExceedsLimitException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Schemas` · Source: `src/AmazonEntityResolution/Api/Schemas.cs
 - **Signature**: `DeleteSchemaMapping(DeleteSchemaMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SchemaName`
 - **Returns**: `DeleteSchemaMappingOutput`
+- **Result**: `Task<ApiResult<DeleteSchemaMappingOutput, DeleteSchemaMappingError>> DeleteSchemaMappingAsResult(DeleteSchemaMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSchemaMappingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.Schemas` · Source: `src/AmazonEntityResolution/Api/Schemas.cs
 - **Signature**: `GetSchemaMapping(GetSchemaMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SchemaName`
 - **Returns**: `GetSchemaMappingOutput`
+- **Result**: `Task<ApiResult<GetSchemaMappingOutput, GetSchemaMappingError>> GetSchemaMappingAsResult(GetSchemaMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSchemaMappingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +75,7 @@ Accessor: `client.Schemas` · Source: `src/AmazonEntityResolution/Api/Schemas.cs
 - **Signature**: `ListSchemaMappings(ListSchemaMappingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListSchemaMappingsOutput`
+- **Result**: `Task<ApiResult<ListSchemaMappingsOutput, ListSchemaMappingsError>> ListSchemaMappingsAsResult(ListSchemaMappingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSchemaMappingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -91,6 +95,7 @@ Accessor: `client.Schemas` · Source: `src/AmazonEntityResolution/Api/Schemas.cs
 - **Signature**: `UpdateSchemaMapping(UpdateSchemaMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `SchemaName`
 - **Returns**: `UpdateSchemaMappingOutput`
+- **Result**: `Task<ApiResult<UpdateSchemaMappingOutput, UpdateSchemaMappingError>> UpdateSchemaMappingAsResult(UpdateSchemaMappingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSchemaMappingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

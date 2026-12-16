@@ -11,6 +11,7 @@ Accessor: `client.Idnamespaces` · Source: `src/AmazonEntityResolution/Api/Idnam
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateIdNamespace(CreateIdNamespaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateIdNamespaceOutput`
+- **Result**: `Task<ApiResult<CreateIdNamespaceOutput, CreateIdNamespaceError>> CreateIdNamespaceAsResult(CreateIdNamespaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateIdNamespaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [400] · `TryGetExceedsLimitException([NotNullWhen(true)] out ExceedsLimitException? value)` [402] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Idnamespaces` · Source: `src/AmazonEntityResolution/Api/Idnam
 - **Signature**: `DeleteIdNamespace(DeleteIdNamespaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdNamespaceName`
 - **Returns**: `DeleteIdNamespaceOutput`
+- **Result**: `Task<ApiResult<DeleteIdNamespaceOutput, DeleteIdNamespaceError>> DeleteIdNamespaceAsResult(DeleteIdNamespaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteIdNamespaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.Idnamespaces` · Source: `src/AmazonEntityResolution/Api/Idnam
 - **Signature**: `GetIdNamespace(GetIdNamespaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdNamespaceName`
 - **Returns**: `GetIdNamespaceOutput`
+- **Result**: `Task<ApiResult<GetIdNamespaceOutput, GetIdNamespaceError>> GetIdNamespaceAsResult(GetIdNamespaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetIdNamespaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +75,7 @@ Accessor: `client.Idnamespaces` · Source: `src/AmazonEntityResolution/Api/Idnam
 - **Signature**: `ListIdNamespaces(ListIdNamespacesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListIdNamespacesOutput`
+- **Result**: `Task<ApiResult<ListIdNamespacesOutput, ListIdNamespacesError>> ListIdNamespacesAsResult(ListIdNamespacesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListIdNamespacesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -91,6 +95,7 @@ Accessor: `client.Idnamespaces` · Source: `src/AmazonEntityResolution/Api/Idnam
 - **Signature**: `UpdateIdNamespace(UpdateIdNamespaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `IdNamespaceName`
 - **Returns**: `UpdateIdNamespaceOutput`
+- **Result**: `Task<ApiResult<UpdateIdNamespaceOutput, UpdateIdNamespaceError>> UpdateIdNamespaceAsResult(UpdateIdNamespaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateIdNamespaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

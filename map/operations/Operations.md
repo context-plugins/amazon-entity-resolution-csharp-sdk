@@ -12,6 +12,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEntityResolution/Api/Operati
 - **Signature**: `BatchDeleteUniqueId(BatchDeleteUniqueIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkflowName`, `UniqueIds`
 - **Returns**: `BatchDeleteUniqueIdOutput`
+- **Result**: `Task<ApiResult<BatchDeleteUniqueIdOutput, BatchDeleteUniqueIdError>> BatchDeleteUniqueIdAsResult(BatchDeleteUniqueIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchDeleteUniqueIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEntityResolution/Api/Operati
 - **Signature**: `GenerateMatchId(GenerateMatchIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `WorkflowName`
 - **Returns**: `GenerateMatchIdOutput`
+- **Result**: `Task<ApiResult<GenerateMatchIdOutput, GenerateMatchIdError>> GenerateMatchIdAsResult(GenerateMatchIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GenerateMatchIdError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEntityResolution/Api/Operati
 - **Signature**: `GetProviderService(GetProviderServiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ProviderName`, `ProviderServiceName`
 - **Returns**: `GetProviderServiceOutput`
+- **Result**: `Task<ApiResult<GetProviderServiceOutput, GetProviderServiceError>> GetProviderServiceAsResult(GetProviderServiceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetProviderServiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +74,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEntityResolution/Api/Operati
 - **Signature**: `ListProviderServices(ListProviderServicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`, `providerName` ← `ProviderName`
 - **Returns**: `ListProviderServicesOutput`
+- **Result**: `Task<ApiResult<ListProviderServicesOutput, ListProviderServicesError>> ListProviderServicesAsResult(ListProviderServicesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListProviderServicesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

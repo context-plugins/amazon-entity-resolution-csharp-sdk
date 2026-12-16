@@ -54,6 +54,32 @@ public sealed class Policies
             cancellationToken);
 
     /// <summary>
+    /// Add Policy Statement
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="AddPolicyStatementOutput"/> of <see cref="AddPolicyStatementError"/> instance.</returns>
+    /// <remarks>
+    /// Adds a policy statement object. To retrieve a list of existing policy statements, use the GetPolicy API.
+    /// </remarks>
+    public Task<ApiResult<AddPolicyStatementOutput, AddPolicyStatementError>> AddPolicyStatementAsResult(AddPolicyStatementRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/policies/{arn}/{statementId}"),
+            [new TemplateParam("arn", request.Arn), new TemplateParam("statementId", request.StatementId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<AddPolicyStatementOutput>(),
+            AddPolicyStatementError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Policy Statement
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class Policies
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/policies/{arn}/{statementId}"),
+            [new TemplateParam("arn", request.Arn), new TemplateParam("statementId", request.StatementId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeletePolicyStatementOutput>(),
+            DeletePolicyStatementError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Policy Statement
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeletePolicyStatementOutput"/> of <see cref="DeletePolicyStatementError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes the policy statement.
+    /// </remarks>
+    public Task<ApiResult<DeletePolicyStatementOutput, DeletePolicyStatementError>> DeletePolicyStatementAsResult(DeletePolicyStatementRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/policies/{arn}/{statementId}"),
             [new TemplateParam("arn", request.Arn), new TemplateParam("statementId", request.StatementId)],
             [],
@@ -108,6 +160,32 @@ public sealed class Policies
             cancellationToken);
 
     /// <summary>
+    /// Get Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetPolicyOutput"/> of <see cref="GetPolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Returns the resource-based policy.
+    /// </remarks>
+    public Task<ApiResult<GetPolicyOutput, GetPolicyError>> GetPolicyAsResult(GetPolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/policies/{arn}"),
+            [new TemplateParam("arn", request.Arn)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetPolicyOutput>(),
+            GetPolicyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Put Policy
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -122,6 +200,32 @@ public sealed class Policies
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/policies/{arn}"),
+            [new TemplateParam("arn", request.Arn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<PutPolicyOutput>(),
+            PutPolicyError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Put Policy
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="PutPolicyOutput"/> of <see cref="PutPolicyError"/> instance.</returns>
+    /// <remarks>
+    /// Updates the resource-based policy.
+    /// </remarks>
+    public Task<ApiResult<PutPolicyOutput, PutPolicyError>> PutPolicyAsResult(PutPolicyRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/policies/{arn}"),
             [new TemplateParam("arn", request.Arn)],
             [],
